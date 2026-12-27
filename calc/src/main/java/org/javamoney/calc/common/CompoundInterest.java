@@ -118,7 +118,7 @@ public final class CompoundInterest extends AbstractRateAndPeriodBasedOperator {
 
     @Override
     public MonetaryAmount apply(MonetaryAmount amount) {
-        return calculate(amount, rateAndPeriods);
+        return calculate(amount, rateAndPeriods, timesCompounded);
     }
 
     @Override
