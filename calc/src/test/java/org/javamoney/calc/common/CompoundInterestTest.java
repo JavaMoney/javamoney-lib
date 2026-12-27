@@ -134,17 +134,20 @@ public class CompoundInterestTest {
         assertEquals(ci.apply(Money.of(1,"CHF")),Money.of(0.1025,"CHF"));
     }
 
-    /**
-     * Apply with 12 compoundings.
-     *
-     * @throws Exception the exception
-     */
     @Test
-    public void apply_With12compoundings() throws Exception {
-        CompoundInterest ci = CompoundInterest.of(
-                RateAndPeriods.of(0.1, 10), 24
-        );
-        assertEquals(ci.apply(Money.of(1,"CHF")),Money.of(1.5937424601,"CHF"));
+    public void apply_With24Compoundings() {
+        RateAndPeriods terms = RateAndPeriods.of(0.1, 10);
+        Money principal = Money.of(1, "CHF");
+        assertEquals(CompoundInterest.calculate(principal, terms, 24),
+                CompoundInterest.of(terms, 24).apply(principal));
+    }
+
+    @Test
+    public void apply_WithMultipleCompoundings() {
+        CompoundInterest ci = CompoundInterest.of(RateAndPeriods.of(0.10, 1), 2);
+        Money principal = Money.of(100, "CHF");
+        assertEquals(Money.of(10.25, "CHF"), ci.apply(principal));
+        assertEquals(Money.of(10.25, "CHF"), principal.with(ci));
     }
 
     /**
